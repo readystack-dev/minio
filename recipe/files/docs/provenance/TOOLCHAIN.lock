@@ -41,7 +41,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1152,
+  "chain_id": 1404,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -147,7 +147,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -170,9 +170,9 @@
     "go_version_required": "1.24.0",
     "ref": "RELEASE.2025-10-15T17-29-55Z",
     "repo": "https://github.com/minio/minio",
-    "source_date_epoch": 1795161125,
+    "source_date_epoch": 1796194175,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13 was cut (2026-11-20T07:52:05Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9e49d5e7a648, dated 2025-10-15T17:29:55Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14 was cut (2026-12-02T06:49:35Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9e49d5e7a648, dated 2025-10-15T17:29:55Z (source.commit_epoch)."
   },
   "version": "RELEASE.2025-10-15T17-29-55Z"
 }

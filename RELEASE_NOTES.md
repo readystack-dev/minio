@@ -1,15 +1,15 @@
-# MinIO RELEASE.2025-10-15T17-29-55Z — ReadyStack release `RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13`
+# MinIO RELEASE.2025-10-15T17-29-55Z — ReadyStack release `RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14`
 
-Generated 2026-11-22 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-03 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13` (linux/amd64). Index digest `sha256:468eb3ebc673a8f3586c1dfdfd7cdfa2f3e8395a5ac5440c11b80183b60192ee` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:b8f540021c62e0e113afce0aa0f180b8a82e7209ed0f2a03b350748729bb8311` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14` (linux/amd64). Index digest `sha256:2c250d104e36e0da6629cbfc63f601ed72e48f976492c09d4a0bd6dde108ffba` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:e646f1f0ee4ead33210590792c0dd4ef6564e6177bd082aa97f67a355a7c872b` [`TARGET_DIGEST.txt`].
 - **Upstream:** MinIO RELEASE.2025-10-15T17-29-55Z built from source at `RELEASE.2025-10-15T17-29-55Z` of https://github.com/minio/minio (the web Console's compiled React frontend is the prebuilt bundle that ships inside the github.com/minio/console Go module (//go:embed build/*), vendored with the Go dependencies; it is not built here) — upstream notes: https://github.com/minio/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** none (`FROM scratch`): a chiselled Ubuntu 24.04 runtime, the files Canonical's chisel cut from Ubuntu's own packages (`vendored/chisel/slices.txt`, `vendored/chisel/packages.tsv`); runtime user `minio`.
 - **Build:** `source-rebuild-go`, compiled offline with `--network=none`.
-- **Supersedes:** ReadyStack release `RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r12`.
+- **Supersedes:** ReadyStack release `RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13`.
 
 ## What changed in this release
 
@@ -32,18 +32,18 @@ Generated 2026-11-22 from this release's build records and strategy. Statements 
   - `go.etcd.io/etcd/client/v3` raised from upstream's `v3.5.21` to at least `v3.5.33` (shipped: `v3.5.33`)
   - `go.etcd.io/etcd/client/pkg/v3` raised from upstream's `v3.5.21` to at least `v3.5.33` (shipped: `v3.5.33`)
   - `github.com/klauspost/compress` raised from upstream's `v1.18.0` to at least `v1.20.2` (shipped: `v1.20.2`)
-- MinIO RELEASE.2025-10-15T17-29-55Z is unchanged from the release this supersedes (RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r12); this release rebuilds it. Changes: the image is rebuilt on the current ubuntu:24.04 image (sha256:9c7f200c07e3…), which its maintainers updated after RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r12 was built on sha256:2198e4c65076…. Settings, ports and data volumes are those of RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r12: replace the container with this image on the same volumes.
+- MinIO RELEASE.2025-10-15T17-29-55Z is unchanged from the release this supersedes (RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13); this release rebuilds it. Changes: the image is rebuilt on the current ubuntu:24.04 image (sha256:261d8cb462e9…), which its maintainers updated after RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13 was built on sha256:9c7f200c07e3…. Settings, ports and data volumes are those of RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-11-20)
+## Security status at release (measured 2026-12-03)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `minio` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:b8f540021c62e0e113afce0aa0f180b8a82e7209ed0f2a03b350748729bb8311`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:e646f1f0ee4ead33210590792c0dd4ef6564e6177bd082aa97f67a355a7c872b`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -55,14 +55,14 @@ Rebuilds offline from this archive to the identical image digest `sha256:b8f5400
 
 ## Defects fixed
 
-- 20 problems found before release and fixed before it shipped (20 by review); each is listed in `docs/defects/defects.json`.
+- 6 problems found before release and fixed before it shipped (6 by review); each is listed in `docs/defects/defects.json`.
 
 ## Verify this archive
 
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.

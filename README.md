@@ -6,13 +6,13 @@
 
 # MinIO: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13](https://github.com/readystack-dev/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13)
-- Image: [`docker.io/readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13`](https://hub.docker.com/r/readystack/minio/tags), manifest digest `sha256:b8f540021c62e0e113afce0aa0f180b8a82e7209ed0f2a03b350748729bb8311`
+- Release: [RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14](https://github.com/readystack-dev/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14)
+- Image: [`docker.io/readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14`](https://hub.docker.com/r/readystack/minio/tags), manifest digest `sha256:e646f1f0ee4ead33210590792c0dd4ef6564e6177bd082aa97f67a355a7c872b`
 - Product page: https://readystack.dev/products/minio
 - Source and build recipe: https://readystack.dev/products/minio/recipe
-- Build trail: https://readystack.dev/products/minio/trail/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13
+- Build trail: https://readystack.dev/products/minio/trail/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=minio
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/minio/minio.
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-22 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-03 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 15 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`minio`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-22; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/minio.
@@ -45,7 +45,7 @@ MinIO is distributed under its upstream licence (AGPL-3.0-or-later); the kit con
 
 ## Download
 
-From the [RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13 release](https://github.com/readystack-dev/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13): `ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13.tar.gz` (504.6 MB), SHA-256 `52e8c8cd02548b428050a504409aaef7b7e7de3ce7a5b06d45e0b7cbabf4a346`.
+From the [RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14 release](https://github.com/readystack-dev/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14): `ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14.tar.gz` (504.6 MB), SHA-256 `dcb764dc8b178516a304997a40031a044abb233ec4af024e15662e6fa7ed8285`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13.rebuild.json.sigstore ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13.rebuild.json
+  --bundle ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14.rebuild.json.sigstore ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13.tar.gz
-cd RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13
+tar -xpzf ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14.tar.gz
+cd RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r13.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
