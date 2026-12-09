@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:e646f1f0ee4ead33210590792c0dd4ef6564e6177bd082aa97f67a355a7c872b
-config_digest=sha256:6882f920a342cc440681c1affecfc8289c616354e73995bce76a0f0580ea01e9
-tag=readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14
+image_manifest_digest=sha256:a529b91698531916858fcd4f03b08a3d7011e439bdbd5339aafdfac3deaf8849
+config_digest=sha256:134b450af723a57be3060368cc46838b9782ee5bd01b1216ab292b17e8848947
+tag=readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15
 probe_port=9000
 probe_path=/minio/health/live
 probe_timeout=180

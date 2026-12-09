@@ -1,4 +1,4 @@
-# Verifying MinIO (`RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14`)
+# Verifying MinIO (`RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15`)
 
 ## Integrity of this archive
 
@@ -13,7 +13,7 @@ See `docs/REBUILD.md`: `./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online`.
 ## Signature
 
 ```
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15
 ```
 
 ReadyStack signs with its own key and records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags. Releases signed before 2026-10-07 were re-signed with the current key that day.
@@ -23,9 +23,9 @@ ReadyStack signs with its own key and records every signature in the public Sigs
 At publish, ReadyStack attaches in-toto attestations to the image, signed with the same key and recorded in the transparency log: SLSA v1 provenance that ReadyStack writes from this archive's records (its assertion from recorded evidence, not a statement by the build platform), a SLSA Verification Summary Attestation of ReadyStack's release gate, and the image's SPDX SBOM. An SBOM too large for the transparency log is not attached as a signed attestation: it stays inside the image index, under the signed index digest. How each is written: https://github.com/ReadyStackFree/rebuild-bundle-spec/tree/v0.1.0/attestations.
 
 ```
-cosign verify-attestation --key https://readystack.dev/keys/cosign.pub --type slsaprovenance1 readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14
-cosign verify-attestation --key https://readystack.dev/keys/cosign.pub --type spdxjson readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14
-cosign verify-attestation --key https://readystack.dev/keys/cosign.pub --type https://slsa.dev/verification_summary/v1 readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r14
+cosign verify-attestation --key https://readystack.dev/keys/cosign.pub --type slsaprovenance1 readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15
+cosign verify-attestation --key https://readystack.dev/keys/cosign.pub --type spdxjson readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15
+cosign verify-attestation --key https://readystack.dev/keys/cosign.pub --type https://slsa.dev/verification_summary/v1 readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15
 ```
 
 ## Security check
