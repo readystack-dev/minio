@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796840629,
-    "tree_hash": "sha256:72b70f3703acd88876a671667fdd6d28f29e2d0c29bface010f10753cb27956c"
+    "source_date_epoch": 1797225941,
+    "tree_hash": "sha256:50442748f5beda66284cadca4aa16c717f47fd3160e6741f3e9875e0d26bdd13"
   },
   "probe": {
     "env": {
@@ -37,8 +37,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:134b450af723a57be3060368cc46838b9782ee5bd01b1216ab292b17e8848947",
-    "image_manifest_digest": "sha256:a529b91698531916858fcd4f03b08a3d7011e439bdbd5339aafdfac3deaf8849",
-    "name": "docker.io/readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15"
+    "config_digest": "sha256:30c47105f1dceb37b982eb86742965e4fdfb67000685788e20713c94c49c5604",
+    "image_manifest_digest": "sha256:906188a6179420658d2fd19e1aef87aa72feb99b91a0bb37d4a877b4902843ae",
+    "name": "docker.io/readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r16"
   }
 }

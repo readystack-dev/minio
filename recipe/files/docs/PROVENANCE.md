@@ -1,4 +1,4 @@
-# Provenance — MinIO (`RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15`)
+# Provenance — MinIO (`RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r16`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -14,24 +14,24 @@ Every item below is copied from a record in this archive; the record is named in
 - Method: `source-rebuild-go`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
 - Not compiled here, shipped as upstream's prebuilt files: the web Console's compiled React frontend is the prebuilt bundle that ships inside the github.com/minio/console Go module (//go:embed build/*), vendored with the Go dependencies; it is not built here
-- SOURCE_DATE_EPOCH: `1796840629` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1797225941` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15` — index digest `sha256:2629d76ab21f48fab33881aaff8dfa71eafc3d07053ac486bcdd5ef127f8ecde` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:a529b91698531916858fcd4f03b08a3d7011e439bdbd5339aafdfac3deaf8849` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r16` — index digest `sha256:2ad536dc94b02e717220460cd687d1b330a97480a0e29a07f8b75ac64f120252` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:906188a6179420658d2fd19e1aef87aa72feb99b91a0bb37d4a877b4902843ae` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r16`
 
 ## Pinned inputs, and why
 
-- 60 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 3, image digests 2, dependency versions readystack sets 23, pins in the kit's dockerfiles 23, readystack's build engine 5, dependencies upstream chose 2).
+- 63 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 3, image digests 2, dependency versions readystack sets 25, pins in the kit's dockerfiles 24, readystack's build engine 5, dependencies upstream chose 2).
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15.trail.json`, published beside this archive and signed with the release key (`ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15.trail.json.sigstore`), and readable at https://readystack.dev/products/minio/trail/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r15.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r16.trail.json`, published beside this archive and signed with the release key (`ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r16.trail.json.sigstore`), and readable at https://readystack.dev/products/minio/trail/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r16.
 
