@@ -9,8 +9,10 @@
 The offline build kit for the Docker image `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
 - Release: [RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19](https://github.com/readystack-dev/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19)
-- Image: [`docker.io/readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19`](https://hub.docker.com/r/readystack/minio/tags), manifest digest `sha256:d1a2047e1bdff8dc74297925eefa91c7d1c8ecfe10e97d198cafeac0e7671a69`
+- Image: [`docker.io/readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19`](https://hub.docker.com/r/readystack/minio/tags), manifest digest `sha256:a2b00410230b20d5be23042f344565c6e1bd32ef312328ccceb7fc8711337406`
 - Product page: https://readystack.dev/products/minio
+- Source and build recipe: https://readystack.dev/products/minio/recipe
+- Build trail: https://readystack.dev/products/minio/trail/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=minio
 
 ## The image
@@ -26,6 +28,12 @@ MinIO is open-source object storage compatible with an established cloud object-
 A typical use: A team's backup software and data pipelines are written for cloud object storage, but the data must stay on site. They point those tools at MinIO on their own servers and keep their backups and datasets in buckets there.
 
 From the upstream project's own description: https://github.com/minio/minio.
+
+## This release
+
+- Base: Ubuntu 24.04.
+
+The current grade, measured again every day, is on https://readystack.dev/products/minio.
 
 MinIO is distributed under its upstream licence (AGPL-3.0-or-later); the kit contains upstream's source under that licence, and each vendored component under its own.
 
