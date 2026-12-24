@@ -1,6 +1,6 @@
-# Build kit for `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18`
+# Build kit for `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19`
 
-This archive rebuilds the linux/amd64 image `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:e1fa2703e6e92a81917116ed3264c0a8b4cc0461bb8cdb0b700d275456eedb84` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:a2b00410230b20d5be23042f344565c6e1bd32ef312328ccceb7fc8711337406` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/minio; the product page is https://readystack.dev/products/minio.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18.tar.gz    # -p keeps each file's mode
-cd RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18
+tar -xpzf ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19.tar.gz    # -p keeps each file's mode
+cd RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18.rebuild.json.sigstore https://readystack.dev/api/kit/minio/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18/files/ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19.rebuild.json.sigstore https://readystack.dev/api/kit/minio/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19/files/ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).

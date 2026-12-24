@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fminio-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/minio) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/minio)](https://hub.docker.com/r/readystack/minio) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/minio) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fminio-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/minio) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/minio)](https://hub.docker.com/r/readystack/minio)
 
 # MinIO: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18](https://github.com/readystack-dev/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18)
-- Image: [`docker.io/readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18`](https://hub.docker.com/r/readystack/minio/tags), manifest digest `sha256:e1fa2703e6e92a81917116ed3264c0a8b4cc0461bb8cdb0b700d275456eedb84`
+- Release: [RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19](https://github.com/readystack-dev/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19)
+- Image: [`docker.io/readystack/minio:RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19`](https://hub.docker.com/r/readystack/minio/tags), manifest digest `sha256:d1a2047e1bdff8dc74297925eefa91c7d1c8ecfe10e97d198cafeac0e7671a69`
 - Product page: https://readystack.dev/products/minio
-- Source and build recipe: https://readystack.dev/products/minio/recipe
-- Build trail: https://readystack.dev/products/minio/trail/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=minio
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A team's backup software and data pipelines are written for cloud
 
 From the upstream project's own description: https://github.com/minio/minio.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-16 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 15 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`minio`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-16; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/minio.
-
 MinIO is distributed under its upstream licence (AGPL-3.0-or-later); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18 release](https://github.com/readystack-dev/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18): `ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18.tar.gz` (508.4 MB), SHA-256 `39c3a8eda917796bb7152df80d5842a8b16e7763c723c668c8c757eec2faaf79`.
+From the [RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19 release](https://github.com/readystack-dev/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19): `ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19.tar.gz` (508.4 MB), SHA-256 `3dc15896774e3a1d1739151b0c5d4ca2764e9197d09b2c915aeffb8e3647e308`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18.rebuild.json.sigstore ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18.rebuild.json
+  --bundle ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19.rebuild.json.sigstore ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18.tar.gz
-cd RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18
+tar -xpzf ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19.tar.gz
+cd RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r18.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-minio-RELEASE.2025-10-15T17-29-55Z-CE-ubuntu24.04-r19.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
